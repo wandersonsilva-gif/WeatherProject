@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsão do Tempo - Clima em Tempo Real</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">☀️ Previsão do Tempo</h1>
+            <button class="unit-toggle" id="unitToggle">°C</button>
+        </div>
+    </header>
+
+
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero-title">Consulte o Clima de Qualquer Região</h2>
+            <p class="hero-subtitle">Previsão precisa e atualizada em tempo real</p>
+
+            <div class="search-container">
+                <input type="text" id="cityInput" class="search-input" placeholder="Digite o nome da cidade...">
+                <button class="search-btn" id="searchBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    Buscar
+                </button>
+                <button class="location-btn" id="locationBtn" title="Usar minha localização">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="recent-searches" id="recentSearches"></div>
+        </div>
+    </section>
+
+
+    <section class="current-weather" id="currentWeather" style="display: none;">
+        <div class="container">
+            <div class="weather-card main-card">
+                <div class="weather-header">
+                    <div>
+                        <h3 class="city-name" id="cityName">-</h3>
+                        <p class="weather-date" id="currentDate">-</p>
+                    </div>
+                    <div class="weather-icon-large" id="weatherIconLarge">
+                        <img src="https://mgx-backend-cdn.metadl.com/generate/images/921362/2026-01-20/d8dfdfb9-181c-4f19-9beb-368024d76f75.png"
+                            alt="Weather">
+                    </div>
+                </div>
+
+                <div class="temperature-display">
+                    <span class="temperature" id="temperature">-</span>
+                    <span class="temperature-unit" id="tempUnit">°C</span>
+                </div>
+
+                <p class="weather-description" id="weatherDescription">-</p>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        <div>
+                            <p class="detail-label">Sensação Térmica</p>
+                            <p class="detail-value" id="feelsLike">-</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                            </path>
+                        </svg>
+                        <div>
+                            <p class="detail-label">Umidade</p>
+                            <p class="detail-value" id="humidity">-</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2">
+                            </path>
+                        </svg>
+                        <div>
+                            <p class="detail-label">Vento</p>
+                            <p class="detail-value" id="windSpeed">-</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <div>
+                            <p class="detail-label">Pressão</p>
+                            <p class="detail-value" id="pressure">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="forecast" id="forecast" style="display: none;">
+        <div class="container">
+            <h3 class="section-title">Previsão para os Próximos 5 Dias</h3>
+            <div class="forecast-grid" id="forecastGrid">
+
+            </div>
+        </div>
+    </section>
+
+
+    <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Carregando dados do clima...</p>
+    </div>
+
+
+    <div class="error-message" id="errorMessage" style="display: none;">
+        <p id="errorText">-</p>
+        <button class="close-error" id="closeError">✕</button>
+    </div>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Previsão do Tempo. Dados fornecidos por OpenWeatherMap.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>
